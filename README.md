@@ -13,12 +13,14 @@ Parts of this project may require the Salesforce REST API.
 
 
 ## Installation
-_Note: A secret is necessary to utilitze GitHub's Deploy to GitHub Pages functionality._
+_Note: Unless otherwise stated, these installation commands must be run in the project root._
 1. Clone this repository.
 2. Run <code>git submodule update --init --recursive</code>.
 3. Run <code>npm update</code>.
-4. Run <code>npm run build</code>.
-5. Optionally run any required server processes
+4. Create a <code>.env</code> file based on <code>.env-example</code>.
+5. Run <code>npm run build</code>.
+6. Start the node express server using the <code>npm run start-server</code> command.
+7. Optionally run any required server processes
  ** For example, <code>pm2 start [appname]</code>
 
 
