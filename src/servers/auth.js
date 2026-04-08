@@ -11,56 +11,6 @@ const __dirname = path.dirname(__filename);
 
 
 
-async function getOauthAccessToken() {
-
-
-    const data = new URLSearchParams({
-        grant_type: "client_credentials",
-        client_id: process.env.SF_OAUTH_APPLICATION_CLIENT_ID,
-        client_secret: process.env.SF_OAUTH_APPLICATION_CLIENT_SECRET
-    });
-
-    console.log(data);
-
-    // Exchange authorization code for access token & id_token.
-    const response = await fetch(process.env.SF_OAUTH_APPLICATION_TOKEN_ENDPOINT, {
-        method: "POST",
-        body: data,
-        headers: {
-            'Content-Type': 'application/x-www-form-urlencoded'
-        }
-    });
-
-    console.log("Receiving client credential response...");
-
-    return await response.json();
-}
-
-
-
-
-
-
-app.get("/media", async (req, res) => {
-
-    const query = 'SELECT Id, Name, Description__c, Event__c, Event__r.Name, Event__r.Start_Date__c, Speakers__c, ResourceId__c, Date__c, Published__c, IsPublic__c FROM Media__c ORDER BY Event__r.Start_Date__c DESC NULLS LAST';
-
-    let applicationInstanceUrl, applicationAccessToken;
-
-    let applicationTokens = await getOauthAccessToken();
-    console.log(applicationTokens);
-    applicationInstanceUrl = applicationTokens.instance_url;
-    applicationAccessToken = applicationTokens.access_token;
-
-
-    let application = new SalesforceRestApi(applicationInstanceUrl, applicationAccessToken);
-
-
-    let resp = await application.query(query);
-
-    res.json(resp.records);
-});
-
 
 
 

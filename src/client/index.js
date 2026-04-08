@@ -8,6 +8,7 @@ import App from '../components/App.jsx';
 import Sites from '../components/ui/Sites.jsx';
 import LegislativeAction from '../components/legislative/LegislativeAction.jsx';
 import LegislativeActionHome from '../components/legislative/LegislativeActionHome.jsx';
+import HomePage from "../components/HomePage.jsx";
 import Map from '../components/Map.jsx';
 
 
@@ -43,6 +44,7 @@ root.render(
         <ScrollToTop />
         <Routes>
             <Route path="/" element={<App />}>
+                <Route index element={<HomePage />} />
                 <Route path="sites">
                     <Route index element={<Sites />} />
                 </Route>

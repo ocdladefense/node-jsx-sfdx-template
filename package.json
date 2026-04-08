@@ -33,6 +33,7 @@
         "@ocdla/lib-http": "^2.1.0",
         "@ocdla/lib-utils": "file:dev_modules/@ocdla/lib-utils",
         "@ocdla/salesforce": "file:dev_modules/@ocdla/salesforce",
+        "@ocdla/view": "5.2.0",
         "@local/jsx": "file:dev_modules/@local/jsx",
         "@turf/boolean-point-in-polygon": "^7.3.3",
         "@turf/helpers": "^7.3.3",

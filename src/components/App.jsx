@@ -24,19 +24,17 @@ async function getApiClient() {
     let sessionInstanceUrl, sessionAccessToken;
     let applicationInstanceUrl, applicationAccessToken;
 
-    // Check if there are cookies to use for instance_url and access_token.
-    if (process.env.NODE_ENV == 'production')
-    {
-        console.log("NODE PRODUCTION ENV!");
-        let applicationTokens = await fetch("/connect").then(resp => resp.json());
-        applicationInstanceUrl = applicationTokens.instance_url;
-        applicationAccessToken = applicationTokens.access_token;
-    }
 
-    sessionInstanceUrl = getCookie("instanceUrl");
-    sessionAccessToken = getCookie("accessToken");
 
-    let session = new SalesforceRestApi(sessionInstanceUrl, sessionAccessToken);
+    let applicationTokens = await fetch("/connect").then(resp => resp.json());
+    applicationInstanceUrl = applicationTokens.instance_url;
+    applicationAccessToken = applicationTokens.access_token;
+
+
+    // sessionInstanceUrl = getCookie("instanceUrl");
+    // sessionAccessToken = getCookie("accessToken");
+
+    // let session = new SalesforceRestApi(sessionInstanceUrl, sessionAccessToken);
     let application = new SalesforceRestApi(applicationInstanceUrl, applicationAccessToken);
     // user.setApi(session);
 
